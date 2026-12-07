@@ -112,8 +112,10 @@
           <input type="number" name="sleep_hours_per_night" min="0" max="24" step="0.1" value="7" required>
           <em class="err"></em>
         </label>
-        <label>Stress level: <output id="stressOut">5</output> of 10
-          <input type="range" name="stress_level" min="1" max="10" step="1" value="5">
+        <label>Stress level
+          <select name="stress_level" required>
+            <option>Low</option><option selected>Medium</option><option>High</option><option>Very High</option>
+          </select>
           <em class="err"></em>
         </label>
       </div>

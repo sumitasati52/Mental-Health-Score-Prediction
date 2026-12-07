@@ -1,4 +1,4 @@
-const API_URL = 'http://127.0.0.1:8000/predict';
+const API_URL = 'http://127.0.0.1:2200/predict';
 
 const form = document.getElementById('predictForm');
 const btn = document.getElementById('submitBtn');
@@ -8,10 +8,7 @@ const panels = {
   loading: document.getElementById('resultLoading'),
   done: document.getElementById('resultDone'),
 };
-const intFields = ['age', 'daily_unlocked', 'stress_level'];
-const stressOut = document.getElementById('stressOut');
-
-form.stress_level.addEventListener('input', e => (stressOut.textContent = e.target.value));
+const intFields = ['age', 'daily_unlocked'];
 
 function show(name) {
   Object.entries(panels).forEach(([k, el]) => (el.hidden = k !== name));
