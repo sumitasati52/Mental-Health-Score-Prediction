@@ -1,5 +1,7 @@
-fastapi
-uvicorn 
-pydantic
-jobib pandas 
-scikit-learn
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+pandas>=2.2
+numpy>=1.26
+scikit-learn==1.9.1
+joblib>=1.3
