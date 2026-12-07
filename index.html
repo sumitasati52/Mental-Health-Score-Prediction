@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Mental Health Score Predictor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="layout">
+  <header class="intro">
+    <h1>How is social media shaping a student's wellbeing?</h1>
+    <p>Enter a student's daily habits and the model estimates their mental health score on a scale of roughly 3 to 10. Higher means better.</p>
+    <aside id="result" class="result" aria-live="polite">
+      <div id="resultEmpty" class="result-empty">
+        <svg viewBox="0 0 200 120" class="gauge" aria-hidden="true">
+          <path d="M20 100 A80 80 0 0 1 180 100" class="gauge-track"/>
+        </svg>
+        <p>Your prediction will appear here.</p>
+      </div>
+      <div id="resultLoading" class="result-loading" hidden>
+        <div class="loader"><span></span><span></span><span></span></div>
+        <p>Analysing habits…</p>
+      </div>
+      <div id="resultDone" hidden>
+        <svg viewBox="0 0 200 120" class="gauge" aria-hidden="true">
+          <path d="M20 100 A80 80 0 0 1 180 100" class="gauge-track"/>
+          <path id="gaugeFill" d="M20 100 A80 80 0 0 1 180 100" class="gauge-fill" pathLength="100"/>
+        </svg>
+        <div class="score"><span id="scoreValue">0.0</span><small>out of 10</small></div>
+        <h2 id="scoreBand"></h2>
+        <p id="scoreText"></p>
+        <p class="disclaimer">An estimate from a statistical model, not a diagnosis. If you are worried about someone's wellbeing, talk to a counsellor or doctor.</p>
+      </div>
+    </aside>
+  </header>
+
+  <form id="predictForm" class="form" novalidate>
+    <fieldset>
+      <legend>About the student</legend>
+      <div class="grid">
+        <label>Age
+          <input type="number" name="age" min="10" max="100" step="1" value="21" required>
+          <em class="err"></em>
+        </label>
+        <label>Gender
+          <select name="gender" required>
+            <option>Male</option><option>Female</option>
+          </select>
+          <em class="err"></em>
+        </label>
+        <label>Country
+          <select name="country" required>
+            <option>India</option><option>USA</option><option>Canada</option><option>Australia</option>
+            <option>UK</option><option>Germany</option><option>Mexico</option><option>Turkey</option>
+            <option>France</option><option>Other</option>
+          </select>
+          <em class="err"></em>
+        </label>
+        <label>Academic level
+          <select name="academic_level" required>
+            <option>High School</option><option selected>Undergraduate</option><option>Graduate</option>
+          </select>
+          <em class="err"></em>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Social media use</legend>
+      <div class="grid">
+        <label>Most used platform
+          <select name="most_used_platform" required>
+            <option>Facebook</option><option>LinkedIn</option><option selected>Instagram</option><option>Snapchat</option>
+            <option>Twitter</option><option>YouTube</option><option>TikTok</option><option>LINE</option>
+            <option>KakaoTalk</option><option>VKontakte</option><option>WhatsApp</option><option>WeChat</option>
+          </select>
+          <em class="err"></em>
+        </label>
+        <label>Main purpose
+          <select name="purpose_of_use" required>
+            <option>Networking</option><option>Education</option><option selected>Entertainment</option><option>News</option>
+          </select>
+          <em class="err"></em>
+        </label>
+        <label>Daily use (hours)
+          <input type="number" name="avg_daily_usage_hours" min="0" max="24" step="0.1" value="4" required>
+          <em class="err"></em>
+        </label>
+        <label>Phone unlocks per day
+          <input type="number" name="daily_unlocked" min="0" step="1" value="100" required>
+          <em class="err"></em>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Daily life</legend>
+      <div class="grid">
+        <label>Study hours per day
+          <input type="number" name="study_hours" min="0" max="24" step="0.1" value="5" required>
+          <em class="err"></em>
+        </label>
+        <label>Physical activity (hours per day)
+          <input type="number" name="physical_activity_hours" min="0" max="24" step="0.1" value="1" required>
+          <em class="err"></em>
+        </label>
+        <label>Sleep (hours per night)
+          <input type="number" name="sleep_hours_per_night" min="0" max="24" step="0.1" value="7" required>
+          <em class="err"></em>
+        </label>
+        <label>Stress level: <output id="stressOut">5</output> of 10
+          <input type="range" name="stress_level" min="1" max="10" step="1" value="5">
+          <em class="err"></em>
+        </label>
+      </div>
+    </fieldset>
+
+    <div id="formError" class="form-error" role="alert" hidden></div>
+    <button type="submit" id="submitBtn">Predict mental health score</button>
+  </form>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
